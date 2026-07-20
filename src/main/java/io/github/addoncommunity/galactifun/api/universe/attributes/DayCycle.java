@@ -62,7 +62,9 @@ public final class DayCycle {
         if (days > 0) {
             builder.append(days);
             builder.append(" 天");
-            builder.append(' ');
+            if (hours > 0) {
+                builder.append(' ');
+            }
         }
         if (hours > 0) {
             builder.append(hours);
