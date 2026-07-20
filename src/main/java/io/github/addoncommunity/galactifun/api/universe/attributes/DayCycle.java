@@ -1,5 +1,9 @@
 package io.github.addoncommunity.galactifun.api.universe.attributes;
 
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 import javax.annotation.Nonnull;
 
 import lombok.Getter;
@@ -49,6 +53,7 @@ public final class DayCycle {
     private final String description;
     private final long startTime;
     private final long perFiveSeconds;
+    private final Set<UUID> worldsWithoutClock = ConcurrentHashMap.newKeySet();
 
     private DayCycle(int days, int hours) {
         Validate.isTrue((days > 0 && hours >= 0) || (hours > 0 && days >= 0), "Day cycles must last at least 1 hour!");
@@ -89,7 +94,7 @@ public final class DayCycle {
     public void applyEffects(@Nonnull World world) {
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
         if (this.startTime != -1) {
-            world.setTime(this.startTime);
+            setTime(world, this.startTime);
         }
     }
 
@@ -98,7 +103,28 @@ public final class DayCycle {
      */
     public void tick(@Nonnull World world) {
         if (this.perFiveSeconds != 0) {
-            world.setTime(world.getTime() + this.perFiveSeconds);
+            setTime(world, world.getTime() + this.perFiveSeconds);
+        }
+    }
+
+    /**
+     * Sets the time when the world's dimension exposes a world clock.
+     *
+     * <p>Recent Paper versions throw an {@link IllegalArgumentException} when
+     * {@link World#setTime(long)} is used in a dimension without a world clock.
+     * Bukkit does not expose a matching capability check, so remember worlds
+     * that reject the operation and avoid retrying it every five seconds.</p>
+     */
+    private void setTime(@Nonnull World world, long time) {
+        UUID worldId = world.getUID();
+        if (this.worldsWithoutClock.contains(worldId)) {
+            return;
+        }
+
+        try {
+            world.setTime(time);
+        } catch (IllegalArgumentException exception) {
+            this.worldsWithoutClock.add(worldId);
         }
     }
 

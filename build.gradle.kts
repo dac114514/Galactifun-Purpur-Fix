@@ -20,6 +20,8 @@ dependencies {
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
 
     testImplementation("com.github.seeseemelk:MockBukkit-v1.18:2.85.2")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testImplementation("org.mockito:mockito-core:5.11.0")
 }
 
 group = "io.github.addoncommunity.galactifun"
@@ -59,4 +61,8 @@ tasks.runServer {
     }
     maxHeapSize = "4G"
     minecraftVersion("1.20.4")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
