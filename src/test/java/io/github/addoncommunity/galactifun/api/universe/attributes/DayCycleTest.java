@@ -1,5 +1,6 @@
 package io.github.addoncommunity.galactifun.api.universe.attributes;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.doThrow;
@@ -14,6 +15,13 @@ import org.bukkit.World;
 import org.junit.jupiter.api.Test;
 
 class DayCycleTest {
+
+    @Test
+    void describesDayCyclesInChinese() {
+        assertEquals("1 天", DayCycle.hours(24).description());
+        assertEquals("1 天 1 小时", DayCycle.of(1, 1).description());
+        assertEquals("永夜", DayCycle.ETERNAL_NIGHT.description());
+    }
 
     @Test
     void stopsUpdatingAWorldThatDoesNotHaveAClock() {

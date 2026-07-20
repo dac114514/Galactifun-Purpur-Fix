@@ -118,7 +118,7 @@ public final class StargateController extends SlimefunItem implements Listener {
             public void onPlayerBreak(BlockBreakEvent e, ItemStack item, List<ItemStack> drops) {
                 if (Boolean.parseBoolean(BlockStorage.getLocationInfo(e.getBlock().getLocation(), "locked"))) {
                     e.setCancelled(true);
-                    e.getPlayer().sendMessage(ChatColor.RED + "Deactivate the Stargate before destroying it");
+                    e.getPlayer().sendMessage(ChatColor.RED + "请先停用星门再将其拆除");
                 }
             }
         });
@@ -170,7 +170,7 @@ public final class StargateController extends SlimefunItem implements Listener {
 
     private void onUse(PlayerRightClickEvent event, Player p, Block b) {
         if (!isPartOfStargate(b)) {
-            p.sendMessage(ChatColor.RED + "The Stargate is not assembled!");
+            p.sendMessage(ChatColor.RED + "星门尚未组装完成！");
             return;
         }
         event.cancel();
@@ -190,7 +190,7 @@ public final class StargateController extends SlimefunItem implements Listener {
             }
 
             lockBlocks(b, true);
-            p.sendMessage(ChatColor.YELLOW + "Stargate activated!");
+            p.sendMessage(ChatColor.YELLOW + "星门已启动！");
             return;
         }
 
@@ -226,13 +226,13 @@ public final class StargateController extends SlimefunItem implements Listener {
         String temp = address;
         menu.addItem(ADDRESS_SLOT, new CustomItemStack(
                 Material.BOOK,
-                "&fAddress: " + address,
-                "&7Click to send the address to chat"
+                "&f地址：" + address,
+                "&7点击将地址发送到聊天栏"
         ), (p, i, s, c) -> {
             p.sendMessage(
                     Component.text()
                             .color(NamedTextColor.YELLOW)
-                            .content("Address (click to copy): " + temp)
+                            .content("地址（点击复制）：" + temp)
                             .clickEvent(ClickEvent.copyToClipboard(temp))
                             .build()
             );
@@ -242,7 +242,7 @@ public final class StargateController extends SlimefunItem implements Listener {
 
         menu.addItem(DEACTIVATE_SLOT, new CustomItemStack(
                 Material.BARRIER,
-                "&fClick to Deactivate the Stargate"
+                "&f点击停用星门"
         ), (p, i, s, c) -> {
             getPortalBlocks(b).ifPresent(li -> {
                 for (Block block : li) {
@@ -257,10 +257,10 @@ public final class StargateController extends SlimefunItem implements Listener {
 
         menu.addItem(DESTINATION_SLOT, new CustomItemStack(
                 Material.RAIL,
-                "&fClick to Set Destination",
-                "&7Current Destination: " + destination
+                "&f点击设置目的地",
+                "&7当前目的地：" + destination
         ), (p, i, s, c) -> {
-            p.sendMessage(ChatColor.YELLOW + "Type in the destination address");
+            p.sendMessage(ChatColor.YELLOW + "请输入目的地地址");
             ChatUtils.awaitInput(p, st -> setDestination(st, b, p));
             p.closeInventory();
             return false;
@@ -282,24 +282,24 @@ public final class StargateController extends SlimefunItem implements Listener {
                     }
                 }
             }
-            p.sendMessage(ChatColor.RED + "No destination found!");
+            p.sendMessage(ChatColor.RED + "未找到目的地！");
             return;
         }
 
         Optional<List<Block>> portalOptional = getPortalBlocks(b);
         if (portalOptional.isEmpty()) {
-            p.sendMessage(ChatColor.RED + "The Stargate is not lit for some reason...");
+            p.sendMessage(ChatColor.RED + "星门未能正常点亮……");
             return;
         }
 
         BSUtils.setStoredLocation(b.getLocation(), "dest", dest);
 
         p.sendMessage(ChatColor.YELLOW + String.format(
-                "Set Stargate destination to %d %d %d in %s",
+                "已将星门目的地设为 %s 中的 %d %d %d",
+                dest.getWorld().getName(),
                 dest.getBlockX(),
                 dest.getBlockY(),
-                dest.getBlockZ(),
-                dest.getWorld().getName()
+                dest.getBlockZ()
         ));
 
         BlockStorage.addBlockInfo(b, "destination", destination);
@@ -311,7 +311,7 @@ public final class StargateController extends SlimefunItem implements Listener {
         if (b.getType() == Material.END_GATEWAY &&
                 Boolean.parseBoolean(BlockStorage.getLocationInfo(b.getLocation(), "locked"))) {
             e.setCancelled(true);
-            e.getPlayer().sendMessage(ChatColor.RED + "Deactivate the Stargate before destroying it");
+            e.getPlayer().sendMessage(ChatColor.RED + "请先停用星门再将其拆除");
         }
     }
 
@@ -330,7 +330,7 @@ public final class StargateController extends SlimefunItem implements Listener {
         Block b = dest.getBlock();
         if (BlockStorage.check(b, BaseItems.STARGATE_CONTROLLER.getItemId()) &&
                 StargateController.getPortalBlocks(b).isEmpty()) {
-            p.sendMessage(ChatColor.RED + "The destination Stargate is not activated");
+            p.sendMessage(ChatColor.RED + "目的地星门尚未启动");
             return;
         }
 
@@ -345,7 +345,7 @@ public final class StargateController extends SlimefunItem implements Listener {
             p.setMetadata("disableStargate", new FixedMetadataValue(Galactifun.instance(), true));
             Scheduler.run(10, () -> p.removeMetadata("disableStargate", Galactifun.instance()));
         } else {
-            p.sendMessage(ChatColor.RED + "The destination is blocked");
+            p.sendMessage(ChatColor.RED + "目的地被阻挡");
         }
     }
 

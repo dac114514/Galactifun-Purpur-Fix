@@ -144,9 +144,9 @@ public final class Util {
      */
     public static String formatDistance(double distance) {
         if (distance >= 0.25) {
-            return "%.3f ly".formatted(distance);
+            return "%.3f 光年".formatted(distance);
         } else {
-            return "%.3f km".formatted(distance * KM_PER_LY);
+            return "%.3f 千米".formatted(distance * KM_PER_LY);
         }
     }
 }

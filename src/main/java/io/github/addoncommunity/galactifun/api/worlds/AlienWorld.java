@@ -73,7 +73,7 @@ public abstract class AlienWorld extends PlanetaryWorld {
             return null;
         }
 
-        Galactifun.log(Level.INFO, "Loading planet " + name());
+        Galactifun.log(Level.INFO, "正在加载星球：" + displayName());
 
         String worldName = "world_galactifun_" + this.id;
 

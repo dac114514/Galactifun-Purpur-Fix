@@ -57,9 +57,9 @@ public final class BaseItems {
     public static final SlimefunItemStack OXYGEN_FILLER = new SlimefunItemStack(
             "OXYGEN_FILLER",
             new ItemStack(Material.QUARTZ_BLOCK),
-            "&fOxygen Filler",
+            "&f氧气填充机",
             "",
-            "&7Fills space suits with oxygen",
+            "&7为宇航服补充氧气",
             "",
             LoreBuilder.machine(MachineTier.AVERAGE, MachineType.MACHINE),
             LoreBuilder.powerPerSecond(100),
@@ -68,9 +68,9 @@ public final class BaseItems {
     public static final SlimefunItemStack SPACE_SUIT_UPGRADER = new SlimefunItemStack(
             "SPACE_SUIT_UPGRADER",
             new ItemStack(Material.IRON_BLOCK),
-            "&fSpace Suit Upgrader",
+            "&f宇航服升级台",
             "",
-            "&7Adds upgrades to your space suit",
+            "&7为你的宇航服安装升级组件",
             "",
             LoreBuilder.machine(MachineTier.AVERAGE, MachineType.MACHINE),
             LoreBuilder.powerPerSecond(200),
@@ -79,80 +79,80 @@ public final class BaseItems {
     public static final SlimefunItemStack HEAT_RESISTANCE_UPGRADE = new SlimefunItemStack(
             "HEAT_RESISTANCE_UPGRADE",
             Material.IRON_BLOCK,
-            "&7Heat Resistance Upgrade",
+            "&7耐热升级",
             "",
-            "&8Add to your space suit to increase heat resistance"
+            "&8安装到宇航服上以提高耐热能力"
     );
     public static final SlimefunItemStack COLD_RESISTANCE_UPGRADE = new SlimefunItemStack(
             "COLD_RESISTANCE_UPGRADE",
             Material.IRON_BLOCK,
-            "&7Cold Resistance Upgrade",
+            "&7耐寒升级",
             "",
-            "&8Add to your space suit to increase cold resistance"
+            "&8安装到宇航服上以提高耐寒能力"
     );
     public static final SlimefunItemStack RADIATION_RESISTANCE_UPGRADE = new SlimefunItemStack(
             "RADIATION_RESISTANCE_UPGRADE",
             Material.IRON_BLOCK,
-            "&7Radiation Resistance Upgrade",
+            "&7抗辐射升级",
             "",
-            "&8Add to your space suit to increase radiation resistance"
+            "&8安装到宇航服上以提高抗辐射能力"
     );
     public static final SlimefunItemStack SPACE_SUIT_HELMET = new SlimefunItemStack(
             "SPACE_SUIT_HELMET",
             Material.GLASS,
-            "&fSpace Suit Helmet",
+            "&f宇航服头盔",
             "",
-            "&7A basic space suit helmet",
+            "&7基础宇航服头盔",
             LoreBuilder.RIGHT_CLICK_TO_USE
     );
     public static final SlimefunItemStack SPACE_SUIT_CHEST = new SlimefunItemStack(
             "SPACE_SUIT_CHEST",
             Material.IRON_CHESTPLATE,
-            "&fSpace Suit Chest",
+            "&f宇航服胸甲",
             "",
-            "&7A basic space suit chest",
+            "&7基础宇航服胸甲",
             "",
             SpaceSuit.oxygenLore(0, 3600)
     );
     public static final SlimefunItemStack SPACE_SUIT_PANTS = new SlimefunItemStack(
             "SPACE_SUIT_PANTS",
             Material.IRON_LEGGINGS,
-            "&fSpace Suit Pants",
+            "&f宇航服护腿",
             "",
-            "&7Basic pair of space suit pants"
+            "&7基础宇航服护腿"
     );
     public static final SlimefunItemStack SPACE_SUIT_BOOTS = new SlimefunItemStack(
             "SPACE_SUIT_BOOTS",
             Material.IRON_BOOTS,
-            "&fSpace Suit Boots",
+            "&f宇航服靴子",
             "",
-            "&7Basic pair of space suit boots"
+            "&7基础宇航服靴子"
     );
     //</editor-fold>
     //<editor-fold desc="Random Stuff" defaultstate="collapsed">
     public static final SlimefunItemStack LAUNCH_PAD_CORE = new SlimefunItemStack(
             "LAUNCH_PAD_CORE",
             Material.STONE,
-            "&fLaunch Pad Core",
+            "&f发射台核心",
             "",
-            "&7Surround with 8 &fLaunch Pad Floor&7s",
-            "&7to use"
+            "&7在周围放置 8 个&f发射台地板&7",
+            "&7即可使用"
     );
 
     public static final SlimefunItemStack LAUNCH_PAD_FLOOR = new SlimefunItemStack(
             "LAUNCH_PAD_FLOOR",
             Material.STONE_SLAB,
-            "&fLaunch Pad Floor",
+            "&f发射台地板",
             "",
-            "&7Used in constructing the Launch Pad"
+            "&7用于搭建发射台"
     );
 
     public static final SlimefunItemStack CIRCUIT_PRESS = new SlimefunItemStack(
             "CIRCUIT_PRESS",
             Material.PISTON,
-            "&fCircuit Press",
+            "&f电路压制机",
             "",
-            "&7Creates circuits",
+            "&7用于制造电路",
             LoreBuilder.machine(MachineTier.ADVANCED, MachineType.MACHINE),
             LoreBuilder.powerBuffer(512),
             LoreBuilder.powerPerSecond(256)
@@ -160,9 +160,9 @@ public final class BaseItems {
     public static final SlimefunItemStack ASSEMBLY_TABLE = new SlimefunItemStack(
             "ASSEMBLY_TABLE",
             Material.SMITHING_TABLE,
-            "&fAssembly Table",
+            "&f装配台",
             "",
-            "&7Used to construct many things",
+            "&7用于装配多种设备",
             "",
             LoreBuilder.machine(MachineTier.END_GAME, MachineType.MACHINE),
             LoreBuilder.power(2048, "/Craft")
@@ -170,41 +170,41 @@ public final class BaseItems {
     public static final SlimefunItemStack STARGATE_RING = new SlimefunItemStack(
             "STARGATE_RING",
             Material.QUARTZ_BLOCK,
-            "&9Stargate Ring",
+            "&9星门环",
             "",
-            "&7Used to construct a stargate"
+            "&7用于建造星门"
     );
     public static final SlimefunItemStack STARGATE_CONTROLLER = new SlimefunItemStack(
             "STARGATE_CONTROLLER",
             Material.CHISELED_QUARTZ_BLOCK,
-            "&9Stargate Controller",
+            "&9星门控制器",
             "",
-            "&7Used to control a stargate"
+            "&7用于控制星门"
     );
     public static final SlimefunItemStack OBSERVATORY = new SlimefunItemStack(
             "OBSERVATORY",
             Material.GLASS,
-            "&fObservatory",
+            "&f天文台",
             "",
-            "&7Allows you to discover basic info about",
-            "&7a world remotely. Only works on worlds",
-            "&7closer than 0.25 ly (2,365,200,000,000 km)"
+            "&7可远程获取星球的基础信息。",
+            "&7仅适用于距离小于 0.25 光年",
+            "&7（2,365,200,000,000 千米）的星球"
     );
     public static final SlimefunItemStack PLANETARY_ANALYZER = new SlimefunItemStack(
             "PLANETARY_ANALYZER",
             Material.SEA_LANTERN,
-            "&fPlanetary Analyzer",
+            "&f行星分析仪",
             "",
-            "&7Allows you to discover advanced info",
-            "&7about the current planet"
+            "&7用于获取当前星球的",
+            "&7详细信息"
     );
     public static final SlimefunItemStack DIAMOND_ANVIL = new SlimefunItemStack(
             "DIAMOND_ANVIL",
             Material.PISTON,
-            "&fDiamond Anvil",
+            "&f金刚石砧",
             "",
-            "&7Compresses material so hard",
-            "&7it becomes something else entirely",
+            "&7以极高压力压缩材料，",
+            "&7使其转变为完全不同的物质",
             LoreBuilder.machine(MachineTier.END_GAME, MachineType.MACHINE),
             LoreBuilder.powerPerSecond(1024),
             LoreBuilder.powerBuffer(2048)
@@ -212,11 +212,11 @@ public final class BaseItems {
     public static final SlimefunItemStack FUSION_REACTOR = new SlimefunItemStack(
             "FUSION_REACTOR",
             HeadTexture.NUCLEAR_REACTOR.getAsItemStack(),
-            "&fFusion Reactor",
+            "&f聚变反应堆",
             "",
-            "&7Uses lasers to fuse Helium-3 pellets",
-            "&7and generate a whale a lot of energy",
-            "&7in the process",
+            "&7使用激光聚变氦-3 燃料丸，",
+            "&7并在过程中产生",
+            "&7大量能量",
             "",
             LoreBuilder.powerPerSecond(65_536),
             LoreBuilder.powerBuffer(65_536)
@@ -224,31 +224,31 @@ public final class BaseItems {
     public static final SlimefunItemStack ATMOSPHERIC_HARVESTER = new SlimefunItemStack(
             "ATMOSPHERIC_HARVESTER",
             GalactifunHead.ATMOSPHERIC_HARVESTER,
-            "&fAtmospheric Harvester",
+            "&f大气采集器",
             "",
-            "&7Collects gases from the atmosphere",
+            "&7从大气中采集气体",
             LoreBuilder.powerPerSecond(64),
             LoreBuilder.powerBuffer(128),
             "",
-            "&f&oTexture by haseir"
+            "&f&o纹理由 haseir 制作"
     );
     public static final SlimefunItemStack CHEMICAL_REACTOR = new SlimefunItemStack(
             "CHEMICAL_REACTOR",
             Material.SEA_LANTERN,
-            "&fChemical Reactor",
+            "&f化学反应器",
             "",
-            "&7Reacts chemicals together",
-            "&7to create new ones",
+            "&7使化学物质相互反应，",
+            "&7生成新的物质",
             LoreBuilder.powerPerSecond(256),
             LoreBuilder.powerBuffer(512)
     );
     public static final SlimefunItemStack ELECTROLYZER = new SlimefunItemStack(
             "ELECTROLYZER",
             Material.LANTERN,
-            "&fElectrolyzer",
+            "&f电解机",
             "",
-            "&7Uses electricity to split",
-            "&7chemicals into their constituents",
+            "&7使用电力将化合物",
+            "&7分解为其组成成分",
             LoreBuilder.powerPerSecond(256),
             LoreBuilder.powerBuffer(512)
     );
@@ -257,179 +257,178 @@ public final class BaseItems {
     public static final SlimefunItemStack COOLING_UNIT_1 = new SlimefunItemStack(
             "COOLING_UNIT_1",
             HeadTexture.COOLING_UNIT.getTexture(),
-            "&bCooling Unit I",
+            "&b冷却单元 I",
             "",
-            "&7Effect: Heat",
-            "&7Protection: 2",
-            "&7Range: 1000 blocks",
+            "&7防护效果：高温",
+            "&7防护等级：2",
+            "&7范围：1000 格",
             LoreBuilder.powerPerSecond(1024),
             LoreBuilder.powerBuffer(2048)
     );
     public static final SlimefunItemStack COOLING_UNIT_2 = new SlimefunItemStack(
             "COOLING_UNIT_2",
             HeadTexture.COOLING_UNIT.getTexture(),
-            "&bCooling Unit II",
+            "&b冷却单元 II",
             "",
-            "&7Effect: Heat",
-            "&7Protection: 4",
-            "&7Range: 1500 blocks",
+            "&7防护效果：高温",
+            "&7防护等级：4",
+            "&7范围：1500 格",
             LoreBuilder.powerPerSecond(2048),
             LoreBuilder.powerBuffer(4096)
     );
     public static final SlimefunItemStack COOLING_UNIT_3 = new SlimefunItemStack(
             "COOLING_UNIT_3",
             HeadTexture.COOLING_UNIT.getTexture(),
-            "&bCooling Unit III",
+            "&b冷却单元 III",
             "",
-            "&7Effect: Heat",
-            "&7Protection: 6",
-            "&7Range: 2000 blocks",
+            "&7防护效果：高温",
+            "&7防护等级：6",
+            "&7范围：2000 格",
             LoreBuilder.powerPerSecond(3072),
             LoreBuilder.powerBuffer(6144)
     );
     public static final SlimefunItemStack SPACE_HEATER_1 = new SlimefunItemStack(
             "SPACE_HEATER_1",
             Material.SHROOMLIGHT,
-            "&6Space Heater I",
+            "&6太空加热器 I",
             "",
-            "&7Effect: Cold",
-            "&7Protection: 2",
-            "&7Range: 1000 blocks",
+            "&7防护效果：低温",
+            "&7防护等级：2",
+            "&7范围：1000 格",
             LoreBuilder.powerPerSecond(512),
             LoreBuilder.powerBuffer(1024)
     );
     public static final SlimefunItemStack SPACE_HEATER_2 = new SlimefunItemStack(
             "SPACE_HEATER_2",
             Material.SHROOMLIGHT,
-            "&6Space Heater II",
+            "&6太空加热器 II",
             "",
-            "&7Effect: Cold",
-            "&7Protection: 4",
-            "&7Range: 1500 blocks",
+            "&7防护效果：低温",
+            "&7防护等级：4",
+            "&7范围：1500 格",
             LoreBuilder.powerPerSecond(1024),
             LoreBuilder.powerBuffer(2048)
     );
     public static final SlimefunItemStack SPACE_HEATER_3 = new SlimefunItemStack(
             "SPACE_HEATER_3",
             Material.SHROOMLIGHT,
-            "&6Space Heater III",
+            "&6太空加热器 III",
             "",
-            "&7Effect: Cold",
-            "&7Protection: 6",
-            "&7Range: 2000 blocks",
+            "&7防护效果：低温",
+            "&7防护等级：6",
+            "&7范围：2000 格",
             LoreBuilder.powerPerSecond(2048),
             LoreBuilder.powerBuffer(4096)
     );
     public static final SlimefunItemStack ION_DISPERSER_1 = new SlimefunItemStack(
             "ION_DISPERSER_1",
             Material.PRISMARINE,
-            "&fIon Disperser I",
+            "&f离子驱散器 I",
             "",
-            "&7Effect: Radiation",
-            "&7Protection: 2",
-            "&7Range: 1000 blocks",
+            "&7防护效果：辐射",
+            "&7防护等级：2",
+            "&7范围：1000 格",
             LoreBuilder.powerPerSecond(512),
             LoreBuilder.powerBuffer(1024)
     );
     public static final SlimefunItemStack ION_DISPERSER_2 = new SlimefunItemStack(
             "ION_DISPERSER_2",
             Material.PRISMARINE,
-            "&fIon Disperser II",
+            "&f离子驱散器 II",
             "",
-            "&7Effect: Radiation",
-            "&7Protection: 4",
-            "&7Range: 1500 blocks",
+            "&7防护效果：辐射",
+            "&7防护等级：4",
+            "&7范围：1500 格",
             LoreBuilder.powerPerSecond(1024),
             LoreBuilder.powerBuffer(2048)
     );
     public static final SlimefunItemStack OXYGEN_SEALER = new SlimefunItemStack(
             "OXYGEN_SEALER",
             Material.FURNACE,
-            "&fOxygen Sealer",
+            "&f氧气密封机",
             "",
-            "&7Fills a sealed area with oxygen. Range 1000 blocks"
+            "&7向密闭区域注入氧气，范围 1000 格"
     );
     public static final SlimefunItemStack LANDING_HATCH = new SlimefunItemStack(
             "LANDING_HATCH",
             Material.IRON_TRAPDOOR,
-            "&fLanding Hatch",
+            "&f着陆舱口",
             "",
-            "&7Rockets ignore this block when",
-            "&7landing; they'll land on the",
-            "&7highest block below it. It is",
-            "&7considered impassable by air",
-            "&7so it can be used to seal spaces"
+            "&7火箭着陆时会忽略此方块，",
+            "&7并降落在其下方最高的方块上。",
+            "&7空气无法穿过此方块，",
+            "&7因此可用于密封空间"
     );
     public static final SlimefunItemStack SUPER_FAN = new SlimefunItemStack(
             "SUPER_FAN",
             Material.WHITE_WOOL,
-            "&7Super Fan",
+            "&7超级风扇",
             "",
-            "&7Place this next to a block that needs",
-            "&7a sealed area to extend the range by 15%"
+            "&7放置在需要密闭区域的机器旁，",
+            "&7可将其作用范围扩大 15%"
     );
     public static final SlimefunItemStack AUTOMATIC_DOOR = new SlimefunItemStack(
             "AUTOMATIC_DOOR",
             Material.OBSERVER,
-            "&fAutomatic Door",
+            "&f自动门",
             "",
-            "&7Automatically places/removes the blocks inside",
-            "&7when you go to/away from it"
+            "&7当玩家靠近或离开时，",
+            "&7自动放置或移除门内方块"
     );
     public static final SlimefunItemStack ENVIRONMENTAL_FORCEFIELD_GENERATOR = new SlimefunItemStack(
             "ENVIRONMENTAL_FORCEFIELD_GENERATOR",
             Material.DISPENSER,
-            "&fEnvironmental Forcefield Generator",
+            "&f环境力场发生器",
             "",
-            "&7Produces a forcefield that keeps air from",
-            "&7going through, but allows entities"
+            "&7产生可阻挡空气、",
+            "&7但允许实体通过的力场"
     );
     //</editor-fold>
     //<editor-fold desc="Relics" defaultstate="collapsed">
     public static final SlimefunItemStack ENGINE_RELIC = new SlimefunItemStack(
             "ENGINE_RELIC",
             Material.SEA_LANTERN,
-            "&fRelic: 'Letagivd Yynmukav",
+            "&f遗物：真空引擎",
             "",
-            "&7Dorepv 'lbarok 'tagivd yboths amukav",
-            "&7uyigrene teuz'lopsi 'letagivd tote"
+            "&7利用真空能量",
+            "&7推动飞船前进"
     );
     public static final SlimefunItemStack REACTOR_RELIC = new SlimefunItemStack(
             "REACTOR_RELIC",
             Material.BEACON,
-            "&fRelic: Rotarenegortkele Yynmukav",
+            "&f遗物：真空发电机",
             "",
-            "&7Ovehcin zi 'taribos onhzom uyigrene",
-            "&7oths lamud otk?"
+            "&7是谁想到能从虚无中",
+            "&7收集能量的？"
     );
     public static final SlimefunItemStack COMPUTER_RELIC = new SlimefunItemStack(
             "COMPUTER_RELIC",
             GalactifunHead.CORE,
-            "&fRelic: Retuypmok Yyntnavk",
+            "&f遗物：量子计算机",
             "",
-            "&7Aretupmoc eyenhcybo mehc eyertsyb ogonman",
-            "&7einelsihcsar 'taled tugom aretuypmok eyntnavk"
+            "&7量子计算机的运算速度",
+            "&7远超普通计算机"
     );
     public static final SlimefunItemStack BROKEN_SOLAR_PANEL_RELIC = new SlimefunItemStack(
             "BROKEN_SOLAR_PANEL_RELIC",
             Material.DAYLIGHT_DETECTOR,
-            "&7Relic: 'Lenap Ayanhcenlos Ayanamolop",
+            "&7遗物：损坏的太阳能板",
             "",
-            "&7'Lenap ayanhcenlos ayarats 'nehco"
+            "&7一块非常古老的太阳能板"
     );
     public static final SlimefunItemStack FALLEN_SATELLITE_RELIC = new SlimefunItemStack(
             "FALLEN_SATELLITE_RELIC",
             Material.CHISELED_QUARTZ_BLOCK,
-            "&7Relic: Kintups Yyhsdap",
+            "&7遗物：坠落的卫星",
             "",
-            "&7Aben s lapu yyrotok, kintups"
+            "&7一颗从天空中坠落的卫星"
     );
     public static final SlimefunItemStack TECHNOLOGICAL_SALVAGER = new SlimefunItemStack(
             "TECHNOLOGICAL_SALVAGER",
             GalactifunHead.CORE,
-            "&fTechnological Salvager",
+            "&f科技回收机",
             "",
-            "&7Salvages anything salvageable from relics",
+            "&7从遗物中回收所有可利用材料",
             LoreBuilder.powerPerSecond(64),
             LoreBuilder.powerBuffer(64)
     );
@@ -440,42 +439,41 @@ public final class BaseItems {
     public static final SlimefunItemStack TIER_ONE = new SlimefunItemStack(
             "ROCKET_TIER_ONE",
             GalactifunHead.ROCKET,
-            "&4Chemical Rocket Tier 1",
+            "&4一级化学火箭",
             "",
-            "&7Fuel Capacity: " + TIER_ONE_FUEL,
-            "&7Cargo Capacity: " + TIER_ONE_STORAGE
+            "&7燃料容量：" + TIER_ONE_FUEL,
+            "&7货舱容量：" + TIER_ONE_STORAGE
     );
     private static final int TIER_TWO_FUEL = 100;
     private static final int TIER_TWO_STORAGE = 18;
     public static final SlimefunItemStack TIER_TWO = new SlimefunItemStack(
             "ROCKET_TIER_TWO",
             GalactifunHead.ROCKET,
-            "&4Chemical Rocket Tier 2",
+            "&4二级化学火箭",
             "",
-            "&7Fuel Capacity: " + TIER_TWO_FUEL,
-            "&7Cargo Capacity: " + TIER_TWO_STORAGE
+            "&7燃料容量：" + TIER_TWO_FUEL,
+            "&7货舱容量：" + TIER_TWO_STORAGE
     );
     private static final int TIER_THREE_FUEL = 500;
     private static final int TIER_THREE_STORAGE = 36;
     public static final SlimefunItemStack TIER_THREE = new SlimefunItemStack(
             "ROCKET_TIER_THREE",
             GalactifunHead.ROCKET,
-            "&4Chemical Rocket Tier 3",
+            "&4三级化学火箭",
             "",
-            "&7Fuel Capacity: " + TIER_THREE_FUEL,
-            "&7Cargo Capacity: " + TIER_THREE_STORAGE
+            "&7燃料容量：" + TIER_THREE_FUEL,
+            "&7货舱容量：" + TIER_THREE_STORAGE
     );
     public static final SlimefunItemStack ION_ROCKET = new SlimefunItemStack(
             "ION_ROCKET",
             GalactifunHead.ION_ROCKET,
-            "&bIon Rocket",
+            "&b离子火箭",
             "",
-            "&7Uses a specialized engine that",
-            "&7expels ions at great speed, granting",
-            "&7extreme fuel efficiency",
+            "&7使用高速喷射离子的专用发动机，",
+            "&7拥有极高的燃料效率",
             "",
-            "&7Fuel Capacity: 500",
-            "&7Cargo Capacity: 18"
+            "&7燃料容量：500",
+            "&7货舱容量：18"
     );
     //</editor-fold>
 

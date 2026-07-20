@@ -16,7 +16,6 @@ import io.github.addoncommunity.galactifun.api.universe.attributes.atmosphere.At
 import io.github.addoncommunity.galactifun.api.universe.attributes.atmosphere.Gas;
 import io.github.addoncommunity.galactifun.api.worlds.PlanetaryWorld;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.data.persistent.PersistentDataAPI;
-import io.github.thebusybiscuit.slimefun4.utils.ChatUtils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
@@ -43,7 +42,7 @@ public enum KnowledgeLevel {
         public void addLore(@Nonnull List<Component> lore, @Nonnull PlanetaryWorld world) {
             if (!world.atmosphere().effects().isEmpty()) {
                 lore.add(Component.empty());
-                lore.add(Component.text("Effects:").color(NamedTextColor.GRAY));
+                lore.add(Component.text("环境影响：").color(NamedTextColor.GRAY));
                 for (Map.Entry<AtmosphericEffect, Integer> effect : world.atmosphere().effects().entrySet()) {
                     lore.add(Component.text(effect.getKey().toString())
                             .color(NamedTextColor.RED)
@@ -54,16 +53,16 @@ public enum KnowledgeLevel {
             }
 
             lore.add(Component.empty());
-            lore.add(Component.text("Day/Night Cycle: ")
+            lore.add(Component.text("昼夜周期：")
                     .color(NamedTextColor.GRAY)
                     .append(Component.text(world.dayCycle().description()))
             );
 
             lore.add(Component.empty());
-            lore.add(Component.text("Atmospheric Pressure: ")
+            lore.add(Component.text("大气压强：")
                     .color(NamedTextColor.GRAY)
                     .append(Component.text(formatter.format(world.atmosphere().pressure())))
-                    .append(Component.text(" atm"))
+                    .append(Component.text(" 标准大气压"))
             );
         }
     },
@@ -79,13 +78,13 @@ public enum KnowledgeLevel {
             // if pressure is not 0, accounting for double imprecision
             if (Math.abs(world.atmosphere().pressure()) > 1e-6) {
                 lore.add(Component.empty());
-                lore.add(Component.text("Atmospheric Composition:").color(NamedTextColor.GRAY));
+                lore.add(Component.text("大气成分：").color(NamedTextColor.GRAY));
 
                 // sort them by amount
                 LinkedHashMap<Gas, Double> gases = new LinkedHashMap<>(world.atmosphere().composition());
                 KnowledgeLevel.orderByValue(gases, Comparator.reverseOrder());
                 for (Map.Entry<Gas, Double> gas : gases.entrySet()) {
-                    lore.add(Component.text(ChatUtils.humanize(gas.getKey().name()))
+                    lore.add(Component.text(gas.getKey().displayName())
                             .color(NamedTextColor.GREEN)
                             .append(Component.text(": "))
                             .append(Component.text(formatter.format(gas.getValue())))
@@ -95,7 +94,7 @@ public enum KnowledgeLevel {
             }
 
             lore.add(Component.empty());
-            lore.add(Component.text("Gravity: ")
+            lore.add(Component.text("重力：")
                     .color(NamedTextColor.GRAY)
                     .append(Component.text(formatter.format(world.gravity().percent())))
                     .append(Component.text(" g"))

@@ -10,9 +10,9 @@ import lombok.RequiredArgsConstructor;
 @SuppressWarnings("ClassCanBeRecord")
 public final class SpaceSuitStat {
 
-    public static final SpaceSuitStat HEAT_RESISTANCE = new SpaceSuitStat("&cHeat Resistance");
-    public static final SpaceSuitStat COLD_RESISTANCE = new SpaceSuitStat("&bCold Resistance");
-    public static final SpaceSuitStat RADIATION_RESISTANCE = new SpaceSuitStat("&4Radiation Resistance");
+    public static final SpaceSuitStat HEAT_RESISTANCE = new SpaceSuitStat("&c耐热能力");
+    public static final SpaceSuitStat COLD_RESISTANCE = new SpaceSuitStat("&b耐寒能力");
+    public static final SpaceSuitStat RADIATION_RESISTANCE = new SpaceSuitStat("&4抗辐射能力");
 
     private final String name;
 

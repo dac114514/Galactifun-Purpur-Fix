@@ -22,7 +22,6 @@ import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun4.implementation.SlimefunItems;
 import io.github.thebusybiscuit.slimefun4.implementation.items.electric.generators.CombustionGenerator;
 import io.github.thebusybiscuit.slimefun4.implementation.items.electric.machines.Freezer;
-import io.github.thebusybiscuit.slimefun4.utils.ChatUtils;
 import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils;
 import me.mrCookieSlime.Slimefun.Objects.SlimefunItem.abstractItems.MachineFuel;
 
@@ -84,9 +83,9 @@ public enum Gas {
         this.item = new SlimefunItemStack(
                 "ATMOSPHERIC_GAS_" + this.name(),
                 SlimefunUtils.getCustomHead(texture),
-                "&f" + ChatUtils.humanize(this.name()) + " Gas Canister",
+                "&f" + displayName() + "气罐",
                 "",
-                "&f&oTexture by Sefiraat"
+                "&f&o纹理由 Sefiraat 制作"
         );
 
         this.slimefunItem = new SlimefunItem(CoreItemGroup.ITEMS, this.item, recipeType, recipe);
@@ -102,7 +101,24 @@ public enum Gas {
     @Nonnull
     @Override
     public String toString() {
-        return ChatUtils.humanize(this.name());
+        return displayName();
+    }
+
+    @Nonnull
+    public String displayName() {
+        return switch (this.name()) {
+            case "OXYGEN" -> "氧气";
+            case "NITROGEN" -> "氮气";
+            case "CARBON_DIOXIDE" -> "二氧化碳";
+            case "WATER" -> "水蒸气";
+            case "HELIUM" -> "氦气";
+            case "ARGON" -> "氩气";
+            case "METHANE" -> "甲烷";
+            case "HYDROCARBONS" -> "碳氢化合物";
+            case "HYDROGEN" -> "氢气";
+            case "AMMONIA" -> "氨气";
+            default -> "其他气体";
+        };
     }
 
     public static void setRecipes() {

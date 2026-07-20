@@ -61,18 +61,12 @@ public final class DayCycle {
         StringBuilder builder = new StringBuilder();
         if (days > 0) {
             builder.append(days);
-            builder.append(" day");
-            if (days != 1) {
-                builder.append('s');
-            }
+            builder.append(" 天");
             builder.append(' ');
         }
         if (hours > 0) {
             builder.append(hours);
-            builder.append(" hour");
-            if (hours != 1) {
-                builder.append('s');
-            }
+            builder.append(" 小时");
         }
 
         this.description = builder.toString();
@@ -86,7 +80,7 @@ public final class DayCycle {
     private DayCycle(long time) {
         Validate.isTrue(time >= 0 && time < 24000, "Eternal time must be between 0 and 24000!");
 
-        this.description = "Eternal " + (time < 12000 ? "Day" : "Night");
+        this.description = time < 12000 ? "永昼" : "永夜";
         this.startTime = time;
         this.perFiveSeconds = 0;
     }

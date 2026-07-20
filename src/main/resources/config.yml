@@ -1,47 +1,47 @@
-# Enable this to get bug fixes and support asap
+# 启用后可及时获取错误修复和支持
 auto-update: true
 
 worlds:
 
-  # The name of your world that is Earth.
-  # This should be the name main world where people work on stuff and make bases.
+  # 作为地球的世界名称。
+  # 应填写玩家日常活动和建造基地的主世界名称。
   earth-name: world
 
-  # If set to true, players can use Nether portals in Galactifun planet worlds.
+  # 设为 true 后，玩家可在星际航行的星球世界中使用下界传送门。
   allow-nether-portals: false
 
 aliens:
 
-  # How often aliens tick in Minecraft ticks - there are 20 ticks in 1 second
+  # 外星生物逻辑的执行间隔（Minecraft 刻）；每秒 20 刻。
   tick-interval: 2
 
-  # Maximum number of aliens per player per world
+  # 每个世界中，每名玩家对应的外星生物数量上限。
   max-per-player: 8
 
-  # Chance for a Leech to eat an item
+  # 水蛭吞食物品的概率。
   leech-eat-chance: 50
 
 rockets:
   
-  # Messages while rocket is launching. Must have at least 4
+  # 火箭发射时显示的消息，至少需要 4 条。
   launch-msgs: 
-    - Forgetting parachutes
-    - Restocking snack bin
-    - Aligning planets
-    - Igniting sun
-    - Inventing funny launch messages
-    - Thanking TheBusyBiscuit
-    - Faking Moon landings
-    - Taking one small step
-    - Going Boomer
-    - Not going home
+    - 忘记携带降落伞
+    - 补充零食储备
+    - 校准行星轨道
+    - 点燃太阳
+    - 编写有趣的发射提示
+    - 感谢 TheBusyBiscuit
+    - 伪造登月影像
+    - 迈出一小步
+    - 启动复古模式
+    - 不再返航
 
 other:
 
-  # The range that the automatic door checks for players
+  # 自动门检测玩家的范围。
   auto-door-range: 2
 
-  # Blocks prohibited to be used by the automatic door
+  # 禁止自动门使用的方块。
   auto-door-banned-types:
     - BEDROCK
     - CAKE
@@ -50,6 +50,6 @@ other:
     - END_PORTAL
     - STRUCTURE_BLOCK
 
-  # Max range for sealed command. High values may impact performance, low values may miss sealed areas.
-  # More info: https://github.com/Slimefun-Addon-Community/Galactifun/wiki/Sealing#Range
+  # sealed 命令的最大检测范围。数值过高可能影响性能，过低可能漏检密闭区域。
+  # 详细信息：https://github.com/Slimefun-Addon-Community/Galactifun/wiki/Sealing#Range
   sealed-command-max-range: 300000

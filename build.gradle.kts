@@ -29,6 +29,10 @@ version = "MODIFIED"
 description = "Galactifun"
 java.sourceCompatibility = JavaVersion.VERSION_17
 
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+}
+
 tasks.shadowJar {
     relocate("io.github.mooy1.infinitylib", "io.github.addoncommunity.galactifun.infinitylib")
 

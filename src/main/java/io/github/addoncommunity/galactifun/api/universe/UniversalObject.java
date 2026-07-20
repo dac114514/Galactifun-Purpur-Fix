@@ -13,6 +13,7 @@ import org.bukkit.inventory.ItemStack;
 
 import io.github.addoncommunity.galactifun.api.universe.attributes.Orbit;
 import io.github.addoncommunity.galactifun.api.universe.types.UniversalType;
+import io.github.addoncommunity.galactifun.util.Localization;
 import io.github.thebusybiscuit.slimefun4.libraries.dough.items.CustomItemStack;
 import io.github.thebusybiscuit.slimefun4.utils.ChatUtils;
 
@@ -39,7 +40,8 @@ public abstract class UniversalObject {
     UniversalObject(@Nonnull String name, @Nonnull UniversalType type, @Nonnull Orbit orbit,
                     @Nonnull UniversalObject orbiting, @Nonnull ItemStack baseItem) {
         this.name = ChatUtils.removeColorCodes(name);
-        this.item = new CustomItemStack(baseItem, name, "&7Type: " + type.description());
+        String colorPrefix = name.substring(0, name.length() - this.name.length());
+        this.item = new CustomItemStack(baseItem, colorPrefix + displayName(), "&7类型：" + type.description());
         this.orbiting = orbiting;
         this.orbit = orbit;
         this.orbitLevel = orbiting.orbitLevel + 1;
@@ -57,6 +59,13 @@ public abstract class UniversalObject {
         this.orbiting = null;
         this.orbit = null;
         this.orbitLevel = 0;
+    }
+
+    /**
+     * Gets the localized display name without changing the stable internal name.
+     */
+    public String displayName() {
+        return Localization.objectName(this.name);
     }
 
     /**

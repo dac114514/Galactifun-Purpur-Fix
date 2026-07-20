@@ -19,9 +19,9 @@ public final class CoreRecipeType {
     public static final RecipeType CHEMICAL_REACTOR = new RecipeType(Galactifun.createKey("chemical_reactor"), BaseItems.CHEMICAL_REACTOR);
     public static final RecipeType WORLD_GEN = new RecipeType(Galactifun.createKey("world_gen"), new CustomItemStack(
             Material.END_STONE,
-            "&fNaturally Generated",
+            "&f自然生成",
             "",
-            "&7Find this material on a alien world"
+            "&7可在外星世界中找到这种材料"
     ));
 
 }

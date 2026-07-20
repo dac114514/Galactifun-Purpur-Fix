@@ -44,6 +44,7 @@ import io.github.addoncommunity.galactifun.base.items.knowledge.KnowledgeLevel;
 import io.github.addoncommunity.galactifun.core.WorldSelector;
 import io.github.addoncommunity.galactifun.core.managers.WorldManager;
 import io.github.addoncommunity.galactifun.util.BSUtils;
+import io.github.addoncommunity.galactifun.util.Localization;
 import io.github.addoncommunity.galactifun.util.Util;
 import io.github.mooy1.infinitylib.common.PersistentType;
 import io.github.mooy1.infinitylib.common.Scheduler;
@@ -114,7 +115,7 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
             public void onPlayerBreak(BlockBreakEvent e, ItemStack itemStack, List<ItemStack> list) {
                 if (Boolean.parseBoolean(BlockStorage.getLocationInfo(e.getBlock().getLocation(), "isLaunching"))) {
                     e.setCancelled(true);
-                    e.getPlayer().sendMessage(ChatColor.RED + "The rocket is currently launching!");
+                    e.getPlayer().sendMessage(ChatColor.RED + "火箭正在发射！");
                 }
             }
         });
@@ -124,20 +125,20 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
         if (!BlockStorage.check(b, this.getId())) return;
 
         if (BSUtils.getStoredBoolean(b.getLocation(), "isLaunching")) {
-            p.sendMessage(ChatColor.RED + "The rocket is already launching!");
+            p.sendMessage(ChatColor.RED + "火箭已经在发射了！");
             return;
         }
 
         WorldManager worldManager = Galactifun.worldManager();
         PlanetaryWorld currentWorld = worldManager.getWorld(p.getWorld());
         if (currentWorld == null) {
-            p.sendMessage(ChatColor.RED + "You cannot travel to space from this world!");
+            p.sendMessage(ChatColor.RED + "你无法从这个世界前往太空！");
             return;
         }
 
         int fuel = BSUtils.getStoredInt(b.getLocation(), "fuel");
         if (fuel == 0) {
-            p.sendMessage(ChatColor.RED + "The rocket has no fuel!");
+            p.sendMessage(ChatColor.RED + "火箭没有燃料！");
             return;
         }
 
@@ -156,7 +157,7 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
                 lore.add(Component.empty());
                 lore.add(Component.text()
                         .color(NamedTextColor.YELLOW)
-                        .append(Component.text("Fuel: "))
+                        .append(Component.text("所需燃料："))
                         .append(Component.text((long) Math.ceil(distance / (DISTANCE_PER_FUEL * eff))))
                         .build());
             }
@@ -164,7 +165,7 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
         }, (player, destination) -> {
             player.closeInventory();
             int usedFuel = (int) Math.ceil(destination.distanceTo(currentWorld) / (DISTANCE_PER_FUEL * eff));
-            p.sendMessage(ChatColor.YELLOW + "Please enter destination coordinates in the form of <x> <z> (i.e. -123 456) or type in anything else to cancel:");
+            p.sendMessage(ChatColor.YELLOW + "请输入目标坐标，格式为 <x> <z>（例如 -123 456）；输入其他内容可取消：");
             ChatUtils.awaitInput(p, s -> {
                 if (Util.COORD_PATTERN.matcher(s).matches()) {
                     String[] coords = Util.SPACE_PATTERN.split(s);
@@ -176,9 +177,9 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
                     );
                     destBlock.getChunk().load();
                     if (!destBlock.getWorld().getWorldBorder().isInside(destBlock.getLocation())) {
-                        p.sendMessage(ChatColor.RED + "Destination is outside of world border");
+                        p.sendMessage(ChatColor.RED + "目标位置超出世界边界");
                     } else if (!Slimefun.getProtectionManager().hasPermission(p, destBlock, Interaction.PLACE_BLOCK)) {
-                        p.sendMessage(ChatColor.RED + "You do not have permission to land there");
+                        p.sendMessage(ChatColor.RED + "你没有在该位置着陆的权限");
                     } else {
                         Block down = destBlock.getRelative(BlockFace.DOWN);
                         if (down.getType() == Material.CHEST) {
@@ -195,7 +196,7 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
                         );
                     }
                 } else {
-                    p.sendMessage(ChatColor.RED + "Launch cancelled");
+                    p.sendMessage(ChatColor.RED + "已取消发射");
                 }
             });
         }).open(p);
@@ -228,7 +229,7 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
         sendLaunchMessage(120, p, launchMessages);
         sendLaunchMessage(160, p, launchMessages);
         Scheduler.run(200, () -> {
-            p.sendMessage(ChatColor.YELLOW + "Verifying blast awesomeness...");
+            p.sendMessage(ChatColor.YELLOW + "正在进行发射前检查……");
             Chest chest = (Chest) PaperLib.getBlockState(destBlock, false).getState();
             Inventory inv = chest.getBlockInventory();
             inv.addItem(fuelLeft);
@@ -297,7 +298,7 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
         choices.remove(msg);
         Scheduler.run(delay, () -> p.sendMessage(Component.text()
                 .color(NamedTextColor.GOLD)
-                .append(Component.text(msg))
+                .append(Component.text(Localization.launchMessage(msg)))
                 .append(Component.text("..."))
                 .build()));
     }
@@ -318,7 +319,7 @@ public abstract class Rocket extends SlimefunItem implements RecipeDisplayItem {
             ret.add(new CustomItemStack(
                     entry.getKey(),
                     ItemUtils.getItemName(entry.getKey()),
-                    "&7Efficiency: " + entry.getValue() + 'x'
+                    "&7效率：" + entry.getValue() + 'x'
             ));
         }
 

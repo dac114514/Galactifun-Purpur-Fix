@@ -153,7 +153,7 @@ public final class WorldManager implements Listener {
                         && !Galactifun.protectionManager().isOxygenBlock(p.getLocation())
                         && !SpaceSuitProfile.get(p).consumeOxygen(20)
                         && !p.isDead()) {
-                    p.sendMessage(ChatColor.RED + "You have run out of oxygen!");
+                    p.sendMessage(ChatColor.RED + "你的氧气耗尽了！");
                     double damage = oxygenDamage.merge(p.getUniqueId(), 2L, (a, b) -> a * b);
                     p.setHealth(Math.max(p.getHealth() - damage, 0));
                 } else {
@@ -353,7 +353,7 @@ public final class WorldManager implements Listener {
         if (b != null && Tag.BEDS.isTagged(b.getType())) {
             e.setCancelled(true);
             p.setBedSpawnLocation(p.getLocation(), true);
-            p.sendMessage("Respawn point set");
+            p.sendMessage("已设置重生点");
         }
     }
 
@@ -377,8 +377,8 @@ public final class WorldManager implements Listener {
                     int times = this.respawnTimes.merge(p.getUniqueId(), 1, Integer::sum);
                     if (times > 3) {
                         p.sendMessage(ChatColor.YELLOW + """
-                                A possible respawn loop has been detected!
-                                Do you wish to go back to Earth? (yes/no)"""
+                                检测到可能的重复死亡循环！
+                                是否返回地球？（输入 yes/no）"""
                         );
                         ChatUtils.awaitInput(p, s -> {
                             if (s.equalsIgnoreCase("yes")) {

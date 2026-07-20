@@ -79,24 +79,24 @@ public final class Galactifun extends AbstractAddon {
 
         if (!isTest) {
             if (!PaperLib.isPaper()) {
-                log(Level.SEVERE, "Galactifun only supports Paper and its forks (i.e. Airplane and Purpur)");
-                log(Level.SEVERE, "Please use Paper or a fork of Paper");
+                log(Level.SEVERE, "Galactifun 仅支持 Paper 及其分支（例如 Purpur）");
+                log(Level.SEVERE, "请使用 Paper 或 Paper 的分支服务端");
                 shouldDisable = true;
             }
             if (Slimefun.getMinecraftVersion().isBefore(MinecraftVersion.MINECRAFT_1_17)) {
-                log(Level.SEVERE, "Galactifun only supports Minecraft 1.17 and above");
-                log(Level.SEVERE, "Please use Minecraft 1.17 or above");
+                log(Level.SEVERE, "Galactifun 仅支持 Minecraft 1.17 及更高版本");
+                log(Level.SEVERE, "请使用 Minecraft 1.17 或更高版本");
                 shouldDisable = true;
             }
             if (Bukkit.getPluginManager().isPluginEnabled("ClayTech")) {
-                log(Level.SEVERE, "Galactifun will not work properly with ClayTech");
-                log(Level.SEVERE, "Please disable ClayTech");
+                log(Level.SEVERE, "Galactifun 无法与 ClayTech 正常兼容");
+                log(Level.SEVERE, "请禁用 ClayTech");
                 shouldDisable = true;
             }
 
             if (Bukkit.getPluginManager().isPluginEnabled("ChatColor2")) {
-                log(Level.SEVERE, "Galactifun will not work properly with ChatColor2");
-                log(Level.SEVERE, "Please disable ChatColor2");
+                log(Level.SEVERE, "Galactifun 无法与 ChatColor2 正常兼容");
+                log(Level.SEVERE, "请禁用 ChatColor2");
                 shouldDisable = true;
             }
 

@@ -59,7 +59,7 @@ public final class Firestorm extends Alien<Blaze> implements Listener {
 
         String s = PlainTextComponentSerializer.plainText().serialize(msg);
         if (s.endsWith(" was struck by lightning whilst fighting Firestorm")) {
-            e.deathMessage(Component.text(e.getEntity().getName() + " was electrocuted by Firestorm"));
+            e.deathMessage(Component.text(e.getEntity().getName() + " 被火焰风暴电死了"));
         }
     }
 

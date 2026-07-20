@@ -19,14 +19,14 @@ import io.github.thebusybiscuit.slimefun4.libraries.dough.blocks.BlockPosition;
 public final class SealedCommand extends SubCommand {
 
     public SealedCommand() {
-        super("sealed", "Checks if the area is sealed", false);
+        super("sealed", "检查区域是否密闭", false);
     }
 
     @Override
     public void execute(@Nonnull CommandSender commandSender, @Nonnull String[] strings) {
         if (!(commandSender instanceof Player p)) return;
         if (strings.length != 1) {
-            p.sendMessage(ChatColor.RED + "Usage: /galactifun sealed <range>");
+            p.sendMessage(ChatColor.RED + "用法：/galactifun sealed <范围>");
             return;
         }
 
@@ -35,12 +35,12 @@ public final class SealedCommand extends SubCommand {
         try {
             range = Integer.parseInt(strings[0]);
         } catch (NumberFormatException e) {
-            p.sendMessage(ChatColor.RED + "Range must be an integer between 1 and " + Galactifun.instance().getConfig().getInt("other.sealed-command-max-range"));
+            p.sendMessage(ChatColor.RED + "范围必须是 1 到 " + Galactifun.instance().getConfig().getInt("other.sealed-command-max-range") + " 之间的整数");
             return;
         }
 
         if (range < 1 || range > Galactifun.instance().getConfig().getInt("other.sealed-command-max-range")) {
-            p.sendMessage(ChatColor.RED + "Range must be an integer between 1 and " + Galactifun.instance().getConfig().getInt("other.sealed-command-max-range"));
+            p.sendMessage(ChatColor.RED + "范围必须是 1 到 " + Galactifun.instance().getConfig().getInt("other.sealed-command-max-range") + " 之间的整数");
             return;
         }
 
@@ -48,9 +48,9 @@ public final class SealedCommand extends SubCommand {
         Optional<Set<BlockPosition>> filled = Util.floodFill(p.getLocation(), range);
 
         if (filled.isPresent()) {
-            p.sendMessage("Sealed");
+            p.sendMessage("区域已密闭");
         } else {
-            p.sendMessage("Not sealed");
+            p.sendMessage("区域未密闭");
         }
 
         p.sendMessage(Util.timeSince(time));
