@@ -6,6 +6,11 @@
 
 内部物品 ID、命令参数、世界文件夹名和持久化数据标识均保持不变，可兼容已有服务器数据。
 
+## 文档
+
+- [玩家 Wiki](docs/PLAYER_WIKI.md)：入门发展、完整配方、星球探索、密封基地、宇航服、火箭、星门与生物图鉴。
+- [完整 Wiki](docs/WIKI.md)：同时包含安装、配置、管理员命令、数据备份与故障排查。
+
 ## 下载
 
 打开仓库的 [GitHub Actions](../../actions/workflows/gradle.yml)，选择最新一次成功构建，在页面底部下载 `Galactifun-<提交哈希>` 构件，其中包含 `galactifun.jar`。
